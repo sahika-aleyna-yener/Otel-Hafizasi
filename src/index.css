@@ -1,0 +1,158 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── CSS Custom Properties ─── */
+:root {
+  --color-sepia-50:  #FDF8F0;
+  --color-sepia-100: #F5EDD8;
+  --color-sepia-200: #E8D5B0;
+  --color-sepia-400: #C4A265;
+  --color-sepia-600: #8B6914;
+  --color-sepia-900: #2C1810;
+  --color-gold:      #D4AF37;
+  --color-dark:      #1A0F0A;
+  --color-cream:     #FAF6EE;
+
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body:    'EB Garamond', Georgia, serif;
+  --font-mono:    'Courier Prime', 'Courier New', monospace;
+}
+
+/* ─── Base Reset & Typography ─── */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-body);
+  background-color: var(--color-cream);
+  color: var(--color-sepia-900);
+  min-height: 100vh;
+  /* Paper texture via CSS noise overlay */
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+}
+
+/* ─── Custom Scrollbar ─── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-sepia-100);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-sepia-400);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-sepia-600);
+}
+
+/* ─── Selection Color ─── */
+::selection {
+  background: rgba(212, 175, 55, 0.3);
+  color: var(--color-sepia-900);
+}
+
+/* ─── Typography Utilities ─── */
+.font-display { font-family: var(--font-display); }
+.font-body    { font-family: var(--font-body); }
+.font-mono    { font-family: var(--font-mono); }
+
+/* ─── Gold Glow Pulse ─── */
+@keyframes goldGlow {
+  0%, 100% {
+    box-shadow: 0 0 4px 0 rgba(212,175,55,0.4), inset 0 0 4px 0 rgba(212,175,55,0.1);
+  }
+  50% {
+    box-shadow: 0 0 12px 4px rgba(212,175,55,0.7), inset 0 0 6px 2px rgba(212,175,55,0.2);
+  }
+}
+
+.gold-pulse {
+  animation: goldGlow 2.5s ease-in-out infinite;
+}
+
+/* ─── Typing Dots Animation ─── */
+@keyframes typingDot {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+  30%            { transform: translateY(-6px); opacity: 1; }
+}
+
+.typing-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-sepia-400);
+  animation: typingDot 1.4s infinite ease-in-out;
+}
+.typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+/* ─── Ornamental Divider ─── */
+.ornament-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--color-sepia-400);
+  font-family: var(--font-display);
+  font-size: 1rem;
+}
+.ornament-divider::before,
+.ornament-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--color-sepia-300, #D4B878), transparent);
+}
+
+/* ─── Room SVG Styles ─── */
+.room-empty   { fill: var(--color-sepia-100); stroke: var(--color-sepia-200); stroke-width: 1; }
+.room-occupied{ fill: var(--color-sepia-200); stroke: var(--color-sepia-400); stroke-width: 1; }
+.room-famous  { fill: var(--color-gold);      stroke: #B8960A;                stroke-width: 1.5; }
+
+.room-empty:hover,
+.room-occupied:hover { cursor: pointer; opacity: 0.85; }
+.room-famous:hover   { cursor: pointer; }
+
+/* ─── Panel Transitions ─── */
+.panel-slide-enter {
+  transform: translateX(100%);
+  opacity: 0;
+}
+.panel-slide-enter-active {
+  transform: translateX(0);
+  opacity: 1;
+  transition: transform 0.3s ease-out, opacity 0.3s ease-out;
+}
+
+/* ─── Skeleton Shimmer ─── */
+@keyframes shimmer {
+  0%   { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--color-sepia-100) 25%,
+    var(--color-sepia-200) 50%,
+    var(--color-sepia-100) 75%
+  );
+  background-size: 800px 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 4px;
+}
